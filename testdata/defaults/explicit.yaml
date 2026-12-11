@@ -1,0 +1,12 @@
+someNumber: 0
+someBoolean: false
+someString: ""
+emptyString: supplied
+someDuration: 0s
+someFloat: 0
+someUnsigned: 0
+somePointer: 0
+someList: []
+someMap: {}
+inner:
+  otherNumber: 0

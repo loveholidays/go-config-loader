@@ -1,0 +1,11 @@
+someNumber: null
+someBoolean: null
+someString: null
+emptyString: null
+someDuration: null
+someFloat: null
+someUnsigned: null
+somePointer: null
+someList: null
+someMap: null
+inner: null

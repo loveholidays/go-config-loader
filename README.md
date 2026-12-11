@@ -43,3 +43,44 @@ func main() {
 	_, err := config.LoadConfiguration[genericConfig]("config.yaml")
 }
 ```
+
+## Default values
+
+Use `default` tags to provide fallback values for omitted YAML fields:
+
+```go
+type TestConfig struct {
+    InnerConfig  InnerConfig   `yaml:"inner"`
+    SomeNumber   int           `yaml:"someNumber" default:"12"`
+    SomeString   string        `yaml:"someString" required:"true"`
+    SomeDuration time.Duration `yaml:"someDuration" default:"5s"`
+}
+
+type InnerConfig struct {
+    OtherNumber int    `yaml:"otherNumber" default:"10"`
+    OtherString string `yaml:"otherString" default:"other"`
+}
+```
+
+Import `time` when using `time.Duration`. YAML values take precedence, including
+explicit `0`, `false`, empty strings, empty collections and `null`.
+
+`required:"true"` and `default` are mutually exclusive. Combining them on the same
+field is an error, even when YAML supplies a value or the field is inside an
+omitted optional parent. Required fields must appear in YAML; optional fields can
+use a default. `required:"false"` may be combined with a default.
+
+Default tags support scalar fields (strings, booleans, integers and floating-point
+numbers), including durations and pointers to scalar types. A default on a struct,
+struct pointer, slice, array or map is rejected, even when YAML supplies the field.
+
+Scalar defaults inside nested structs are applied when the containing value
+struct is omitted. Optional struct pointers remain nil when omitted; when YAML
+supplies the struct, defaults apply to its scalar fields. Defaults within slice
+or map elements are not applied recursively.
+
+String defaults are literal strings. Other supported defaults use YAML syntax.
+Durations accept values such as `5s` or `1m`. Defaults are not expanded as environment
+variables. Invalid scalar defaults fail loading with the field path; unused scalar
+defaults are not evaluated when the field is explicitly supplied. Existing
+configurations without default tags retain their existing values.

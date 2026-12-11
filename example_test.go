@@ -10,7 +10,7 @@ type configWithBoolean struct {
 }
 
 func ExampleLoadConfiguration() {
-	cfg, err := config.LoadConfiguration[configWithBoolean]("config.test.bool.yaml")
+	cfg, err := config.LoadConfiguration[configWithBoolean]("testdata/required/boolean.yaml")
 	if err != nil {
 		return
 	}
